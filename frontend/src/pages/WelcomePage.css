@@ -1,0 +1,174 @@
+.welcome-page {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: #1f1f1f;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.onboarding-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.back-button {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  padding: 0.5rem 1rem;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: white;
+  background: none;
+  border: none;
+  cursor: pointer;
+  z-index: 10;
+}
+
+.slides-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+}
+
+.slide-content {
+  position: absolute;
+  width: 100%;
+  max-width: 48rem;
+  opacity: 1;
+  transform: translateX(0);
+  transition: transform 0.35s ease-out, opacity 0.35s ease-out;
+}
+
+.slide-inner {
+  transform-origin: center center;
+  transform: scale(1);
+  transition: transform 0.2s ease-out;
+  max-height: calc(100vh - 4rem);
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 1rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.slide-inner > * {
+  max-width: 100%;
+}
+
+/* Custom scrollbar */
+.slide-inner::-webkit-scrollbar {
+  width: 8px;
+}
+
+.slide-inner::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+
+.slide-inner::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+}
+
+.slide-inner::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+/* Ensure content fits viewport */
+@media (max-height: 600px) {
+  .slide-inner {
+    transform: scale(0.8);
+  }
+}
+
+@media (max-height: 500px) {
+  .slide-inner {
+    transform: scale(0.6);
+  }
+}
+
+/* Exit animations */
+.exit .slide-content {
+  opacity: 0;
+  transform: translateX(-100%);
+}
+
+.exit-back .slide-content {
+  opacity: 0;
+  transform: translateX(100%);
+}
+
+/* Prepare enter states */
+.prepare-enter .slide-content {
+  opacity: 0;
+  transform: translateX(100%);
+}
+
+.prepare-enter-back .slide-content {
+  opacity: 0;
+  transform: translateX(-100%);
+}
+
+/* Enter animations */
+.enter .slide-content,
+.enter-back .slide-content {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Selection Button Animations */
+.selection-btn {
+  padding: 1.5rem;
+  border-radius: 12px;
+  background-color: #2d2d2d;
+  color: white;
+  text-align: center;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: background-color 0.05s linear, transform 0.08s ease-out, box-shadow 0.08s ease-out;
+  width: 60%;
+  max-width: 36rem;
+  min-width: 10rem;
+  margin-left: auto;
+  margin-right: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  box-sizing: border-box;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Shrink text for smaller screens */
+@media (max-width: 600px) {
+  .selection-btn {
+    font-size: 1.2rem;
+    padding: 1rem;
+  }
+}
+
+.selection-btn:hover {
+  background-color: #5b21b6;
+}
+
+.selection-btn.selected {
+  background-color: #5b21b6;
+  transform: scale(1.05);
+  box-shadow: 0px 4px 10px rgba(91, 33, 182, 0.6);
+}

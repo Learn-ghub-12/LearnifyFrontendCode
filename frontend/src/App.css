@@ -1,0 +1,918 @@
+/*------------------------ GLOBAL STYLES ------------------------*/
+
+* {
+  box-sizing: border-box;
+}
+
+body, html {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  overflow-x: hidden;
+  background-color: #f1f1f1;
+}
+
+h1, h2, h3, h4, h5, h6, p {
+  margin-bottom: 1rem;
+  color: white;
+  font-weight: 400;
+}
+
+h1 { font-size: 2.5rem; }
+h2 { font-size: 2rem; }
+h3 { font-size: 1.75rem; }
+h4 { font-size: 1.5rem; }
+h5 { font-size: 1.25rem; }
+h6, p { font-size: 1rem; line-height: 1.6; }
+
+/*------------------------ CHAT PAGE ------------------------*/
+
+.chat-page {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  min-height: 100vh;
+}
+
+.chat-container {
+  width: 100%;
+  max-width: 600px;
+  height: 80vh;
+  padding: 20px;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.messages-container {
+  flex-grow: 1;
+  padding: 10px;
+  margin-bottom: 20px;
+  overflow-y: auto;
+}
+
+/*------------------------ CHAT BUBBLES ------------------------*/
+
+.message-bubble {
+  margin-bottom: 10px;
+  padding: 10px;
+  border-radius: 8px;
+  max-width: 70%;
+  word-wrap: break-word;
+}
+
+.message-bubble .message-text p {
+  margin: 0; /* Remove default margin */
+}
+
+.user-bubble {
+  background-color: #e0f7fa;
+  align-self: flex-start;
+}
+
+.chatgpt-bubble {
+  background-color: #f1f8e9;
+  align-self: flex-end;
+}
+
+.message-text p,
+.message-text div {
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+/* Emphasis in messages */
+.message-text b, .message-text strong { font-weight: 700; color: #FFD700; }
+.message-text i, .message-text em { font-style: italic; color: #d3d3d3; font-weight: 500; }
+.message-text u { text-decoration: underline; color: #00BFFF; }
+.message-text s, .message-text del { text-decoration: line-through; color: #FF6347; }
+
+/* Links */
+.message-text a {
+  color: #1E90FF;
+  text-decoration: underline;
+}
+.message-text a:hover {
+  color: #FF4500;
+  text-decoration: none;
+}
+
+/* Lists */
+.message-text ul, .message-text ol {
+  margin: 10px 0 10px 20px;
+  padding-left: 10px;
+}
+.message-text ul { list-style-type: disc; }
+.message-text ol { list-style-type: decimal; }
+.message-text li { margin-bottom: 5px; }
+
+/* Blockquotes */
+.message-text blockquote {
+  border-left: 4px solid #4682B4;
+  padding-left: 10px;
+  margin: 1rem 0;
+  font-style: italic;
+  color: #696969;
+  background-color: #F5F5F5;
+  border-radius: 5px;
+}
+
+/* Code */
+.message-text code, pre {
+  font-family: 'Courier New', Courier, monospace;
+  background-color: #282C34;
+  color: #ffffff;
+  padding: 4px 6px;
+  border-radius: 3px;
+}
+.message-text pre {
+  padding: 10px;
+  overflow-x: auto;
+}
+.message-text code.red { color: #FF6347; }
+.message-text code.green { color: #32CD32; }
+.message-text code.blue { color: #1E90FF; }
+
+/*------------------------ INPUT AND BUTTONS ------------------------*/
+
+.chat-input-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.chat-input {
+  width: 80%;
+  padding: 10px;
+  border-radius: 6px;
+}
+
+.send-button, .clear-chat-button {
+  padding: 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  border: none;
+  color: white;
+}
+
+.send-button {
+  background-color: #613a85;
+}
+.send-button:hover {
+  background-color: #73518f;
+}
+
+.clear-chat-button {
+  background-color: #e53935;
+  margin-top: 20px;
+}
+.clear-chat-button:hover {
+  background-color: #d32f2f;
+}
+
+/*------------------------ TYPING INDICATOR ------------------------*/
+
+.typing-dots {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-start;
+  align-items: center;
+  background-color: #4A4A4A;
+  padding: 8px 16px;
+  border-radius: 12px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  background-color: #cecece;
+  border-radius: 50%;
+  animation: bounce 1.4s infinite;
+}
+
+.dot:nth-child(2) { animation-delay: 0.2s; }
+.dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes bounce {
+  0%, 80%, 100% { transform: scale(0); }
+  40% { transform: scale(1); }
+}
+
+/*------------------------ CUSTOM SCROLLBAR ------------------------*/
+
+.custom-scrollbar {
+  overflow-y: auto;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #5A2A7F;
+  border-radius: 10px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: #735a86;
+}
+
+/*------------------------ TABLE ------------------------*/
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+  color: white;
+  text-align: left;
+}
+
+th, td {
+  padding: 0.5rem;
+  border: 1px solid #444;
+}
+
+th { background-color: #333; }
+tr:nth-child(even) { background-color: #444; }
+
+/*------------------------ NOTES STYLES ------------------------*/
+
+/* Parent container for notes */
+.notes-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  max-height: 100%;
+  background-color: transparent;
+  padding: 16px; /* Add padding for breathing space */
+  box-sizing: border-box;
+}
+
+/* Scrollable area for notes */
+.notes-scrollable {
+  background-color: transparent;
+  max-height: calc(100vh - 200px);
+  overflow-y: auto;
+  padding-right: 12px; /* Matches custom scrollbar padding */
+  scrollbar-width: thin; /* Firefox support */
+  scrollbar-color: gray transparent; /* Thumb and track colors */
+}
+
+.notes-scrollable::-webkit-scrollbar {
+  width: 8px;
+}
+
+.notes-scrollable::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.notes-scrollable::-webkit-scrollbar-thumb {
+  background-color: #888; /* Light gray for thumb */
+  border-radius: 4px;
+}
+
+.notes-scrollable::-webkit-scrollbar-thumb:hover {
+  background-color: #666; /* Darker gray on hover */
+}
+
+/* Notes content styling */
+.notes-content {
+  line-height: 1.6;
+  font-size: 16px;
+  color: #ffffff; /* Neutral dark gray for text */
+  word-wrap: break-word !important;
+}
+
+/* Headers inside notes */
+.notes-content h1, .notes-content h2, .notes-content h3 {
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.notes-content h1 {
+  font-size: 2rem;
+  font-weight: 500;
+  color: #ffffff; /* Keep header colors unchanged */
+}
+
+.notes-content h2 {
+  font-size: 1.75rem;
+  font-weight: 500;
+  color: #ffffff; /* Keep header colors unchanged */
+}
+
+.notes-content h3 {
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: #ffffff; 
+}
+
+/* Paragraphs */
+.notes-content p {
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+  color: #ffffff; 
+}
+
+/* Lists */
+.notes-content ul, .notes-content ol {
+  margin-left: 1.5rem;
+  margin-bottom: 1.5rem;
+  padding-left: 0.5rem;
+}
+
+.notes-content ul li, .notes-content ol li {
+  margin-bottom: 0.5rem;
+  display: list-item; /* Ensure proper list-item behavior */
+  list-style-position: outside; /* Ensures the marker stays outside the text */
+}
+
+/* Override default list markers (numbers or bullets) */
+.notes-content ol {
+  list-style-type: decimal; /* Explicitly set the type for ordered lists */
+  font-size: 1.5rem !important; /* Ensure font size for ordered list markers */
+}
+
+.notes-content ul {
+  list-style-type: disc; /* Explicitly set the type for unordered lists */
+  font-size: 1rem !important; /* Ensure font size for unordered list markers */
+}
+
+/* Prevent line breaks for list items */
+.notes-content ol li, .notes-content ul li {
+  display: list-item; /* Ensure list item styling */
+  line-height: normal; /* Prevent excessive line spacing */
+  white-space: normal; /* Prevent wrapping to a new line */
+  word-wrap: break-word;
+  word-break: break-word;
+}
+
+/* Force font-size for ordered list (OL) markers */
+.notes-content ol {
+  font-size: 1.5rem !important; /* Ordered list markers should have 2rem */
+}
+
+.notes-content ol li p {
+  font-size: 1.5rem !important; /* Ordered list markers should have 2rem */
+}
+
+.notes-content ul {
+  font-size: 1rem !important; /* Unordered list markers should have 1rem */
+}
+
+/* Blockquotes */
+.notes-content blockquote {
+  border-left: 4px solid #3498db; /* Bright blue border */
+  padding-left: 1rem;
+  margin: 1rem 0;
+  font-style: italic;
+  color: #d3d3d3;
+}
+
+/* Inline Code */
+.notes-content code {
+  background-color: #34495e; /* Darker background for inline code */
+  color: #ffffff; /* Gold text for inline code to make it stand out */
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+/* Preformatted blocks */
+.notes-content pre {
+  background-color: #34495e;
+  color: #ecf0f1;
+  padding: 10px;
+  border-radius: 5px;
+  overflow-x: break-word;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+/* Links */
+.notes-content a {
+  color: #3498db; /* Bright blue */
+  text-decoration: underline;
+}
+
+.notes-content a:hover {
+  color: #2980b9; /* Darker blue on hover */
+  text-decoration: none;
+}
+
+/* Bold Text (only in lists, paragraphs, and tables) */
+.notes-content p b, 
+.notes-content p strong, 
+.notes-content ul b, 
+.notes-content ul strong, 
+.notes-content ol b, 
+.notes-content ol strong,
+.notes-content table b, 
+.notes-content table strong {
+  font-weight: bold;
+  color: #ddbfff; 
+}
+
+/* Divider (Horizontal Rule) */
+.notes-content hr {
+  border: none; /* Remove default border */
+  border-top: 2px solid #ccc; /* Subtle gray divider line */
+  margin: 1.5rem 0; /* Add consistent spacing above and below */
+}
+
+/* Table Styling */
+.notes-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+  color: white;
+  text-align: left;
+}
+
+.notes-content th, .notes-content td {
+  padding: 1rem;
+  border: 1px solid #444;
+}
+
+.notes-content th {
+  background-color: #333; /* Dark header background */
+}
+
+.notes-content tr:nth-child(even) {
+  background-color: #444; /* Alternate row background */
+}
+
+/* Spacer after tables to separate them from dividers or other content */
+.notes-content table + hr {
+  margin-top: 2rem; /* Add extra spacing after a table if followed by a divider */
+}
+
+pre, code {
+  white-space: pre-wrap; /* Allow wrapping within pre/code blocks */
+  word-wrap: break-word; /* Ensure words break in code blocks */
+}
+
+/* Styling for keywords (like 'if', 'for', etc.) */
+.keyword {
+  color: #d73a49; /* Red for keywords */
+  font-weight: bold;
+}
+
+/* Styling for strings (like 'text') */
+.string {
+  color: #032f62; /* Blue for strings */
+}
+
+/* Styling for functions (like 'console.log') */
+.function {
+  color: #6f42c1; /* Purple for functions */
+}
+
+/* Styling for numbers */
+.number {
+  color: #e9b200; /* Yellow for numbers */
+}
+
+/* Styling for comments */
+.comment {
+  color: #6a737d; /* Grey for comments */
+  font-style: italic;
+}
+
+.tooltip {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+button:hover .tooltip {
+  visibility: visible;
+  opacity: 1;
+}
+ /*ANIMATIONS*/
+
+ .shine-text {
+  position: relative;
+  display: inline-block;
+  color: transparent; /* Hide the original color of the text */
+  background: linear-gradient(90deg, yellow, rgb(147, 150, 0), yellow); /* Gradient shine */
+  background-size: 200% 100%; /* Make the gradient larger than the text */
+  animation: shine-animation 3s infinite linear; /* Smooth, continuous animation */
+  -webkit-background-clip: text; /* For WebKit-based browsers */
+  background-clip: text; /* Standard background-clip */
+}
+
+@keyframes shine-animation {
+  0% {
+    background-position: 200% 0; /* Start from left */
+  }
+  100% {
+    background-position: -200% 0; /* End on the right */
+  }
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  background-color: #374151 !important; /* Same as bg-gray-700 */
+  color: white !important;
+  -webkit-text-fill-color: white !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+html, body {
+  overflow: hidden;
+  height: 100%;
+}
+
+/*------------------------ RESPONSIVE DESIGN ------------------------*/
+
+/* Mobile menu button transitions */
+.mobile-menu-button {
+  transition: background-color 0.08s ease-in-out;
+}
+
+/* Mobile menu overlay */
+.mobile-menu-overlay {
+  overflow-x: hidden;
+}
+
+/* Ensure no horizontal scrolling on mobile */
+@media (max-width: 768px) {
+  body, html {
+    overflow-x: hidden;
+    width: 100%;
+    position: relative;
+  }
+  
+  /* Ensure content doesn't overflow horizontally */
+  .mobile-content {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+  
+  /* Adjust button widths for mobile */
+  button, .button {
+    width: 80%;
+    max-width: 36rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* Ensure smooth but fast animations for transitions */
+.mobile-menu-transition {
+  transition: all 0.35s ease;
+}
+
+/* Prevent text wrapping for titles and subtitles when possible */
+.mobile-title, .mobile-subtitle {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* For smaller screens, allow wrapping */
+@media (max-width: 480px) {
+  .mobile-title, .mobile-subtitle {
+    white-space: normal;
+  }
+}
+
+/* Fix for file upload delete button on mobile */
+@media (max-width: 768px) {
+  .upload-item {
+    display: flex;
+    flex-direction: column;
+    height: auto !important;
+    padding: 1rem !important;
+  }
+  
+  .upload-item-content {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+  
+  .upload-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 0.5rem;
+  }
+  
+  .upload-item-preview {
+    width: 100%;
+    margin-bottom: 0.5rem;
+    font-size: 1rem !important;
+  }
+  
+  .upload-item-actions {
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+  }
+}
+
+/* Mobile-specific styles for upload items */
+@media (max-width: 768px) {
+  /* Prevent horizontal scrolling in containers */
+  .overflow-x-auto {
+    overflow-x: hidden !important;
+  }
+  
+  /* Fix upload items to stay in one row */
+  .p-3.bg-gray-800.rounded-xl.shadow.flex.justify-between.items-center.text-white.mb-2.h-20 {
+    height: auto !important;
+    padding: 0.75rem !important;
+    overflow: hidden;
+  }
+  
+  /* Ensure text doesn't spill from containers */
+  .text-gray-400.text-2xl.truncate.flex-1.overflow-hidden.mt-3 {
+    font-size: 0.875rem !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-top: 0 !important;
+  }
+  
+  /* Make file names smaller on mobile */
+  .font-bold.whitespace-nowrap.mt-3.ml-2 {
+    font-size: 0.875rem !important;
+    margin-top: 0 !important;
+    margin-left: 0.5rem !important;
+  }
+  
+  /* Make buttons consistent size */
+  .p-2.flex.items-center.justify-center,
+  .text-blue-400.hover\:text-white.transition.duration-100 {
+    width: 2.5rem !important;
+    height: 2.5rem !important;
+    padding: 0.5rem !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  /* Ensure icons are properly sized */
+  .w-6.h-6 {
+    width: 1.25rem !important;
+    height: 1.25rem !important;
+  }
+}
+
+/* Fix for PersonalChatPage buttons */
+@media (max-width: 768px) {
+  /* Make buttons in chat page consistent */
+  .p-3.flex.bg-gray-900 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+    padding: 0.75rem;
+  }
+  
+  .p-3.flex.bg-gray-900 .flex-1 {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 0.5rem;
+  }
+  
+  .p-3.flex.bg-gray-900 .flex.gap-4 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    width: 100%;
+  }
+  
+  .p-3.flex.bg-gray-900 button {
+    width: 100%;
+    height: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    font-size: 0.875rem;
+  }
+}
+
+/* Fix for Payment Page */
+@media (max-width: 768px) {
+  .pricing-container {
+    padding: 1rem 0.5rem !important;
+  }
+  
+  .pricing-container h1 {
+    font-size: 1.5rem !important;
+    margin-bottom: 1rem !important;
+  }
+  
+  .pricing-container .grid {
+    gap: 1rem !important;
+  }
+  
+  /* Make pricing cards more compact */
+  .pricing-container [style*="min-height"] {
+    min-height: auto !important;
+    max-height: none !important;
+    padding: 1rem !important;
+  }
+  
+  /* Reduce font sizes */
+  .pricing-container .text-2xl,
+  .pricing-container .text-3xl {
+    font-size: 1.25rem !important;
+  }
+  
+  .pricing-container .text-xl,
+  .pricing-container .text-lg {
+    font-size: 1rem !important;
+  }
+  
+  .pricing-container .text-sm {
+    font-size: 0.75rem !important;
+  }
+  
+  /* Ensure buttons are properly sized */
+  .pricing-container a,
+  .pricing-container div[class*="mt-4 block"] {
+    padding: 0.5rem !important;
+    font-size: 0.875rem !important;
+  }
+}
+
+/* Fix for text spilling from containers */
+@media (max-width: 768px) {
+  /* General text containment */
+  p, h1, h2, h3, h4, h5, h6, span, div {
+    max-width: 100%;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+  }
+  
+  /* Ensure modals are properly sized */
+  .bg-gray-800.rounded-lg.shadow-lg.w-1\/2.sm\:w-1\/3.p-6.text-center {
+    width: 90% !important;
+    padding: 1rem !important;
+  }
+  
+  .bg-gray-800.rounded-lg.shadow-lg.w-1\/2.sm\:w-1\/3.p-6.text-center h2 {
+    font-size: 1.5rem !important;
+    margin-bottom: 0.5rem !important;
+  }
+  
+  .bg-gray-800.rounded-lg.shadow-lg.w-1\/2.sm\:w-1\/3.p-6.text-center p {
+    font-size: 1rem !important;
+    margin-bottom: 1rem !important;
+  }
+}
+
+/* Fix for Profile page logout button */
+@media (max-width: 768px) {
+  .profile-logout-button {
+    width: auto !important;
+    max-width: 100px !important;
+    padding: 0.5rem 1rem !important;
+    font-size: 0.875rem !important;
+  }
+}
+
+/* Fix for context upload items on mobile */
+@media (max-width: 768px) {
+  /* Make buttons consistent size */
+  .p-3.bg-gray-800.rounded-xl.shadow.flex.justify-between.items-center.text-white.mb-2.h-20 .text-blue-400.hover\:text-white.transition.duration-100,
+  .p-3.bg-gray-800.rounded-xl.shadow.flex.justify-between.items-center.text-white.mb-2.h-20 .p-2.flex.items-center.justify-center {
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    min-height: 36px !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px !important;
+  }
+  
+  /* Fix text alignment */
+  .p-3.bg-gray-800.rounded-xl.shadow.flex.justify-between.items-center.text-white.mb-2.h-20 .flex.items-center.gap-3.w-full.min-w-0 {
+    align-items: center !important;
+  }
+  
+  .p-3.bg-gray-800.rounded-xl.shadow.flex.justify-between.items-center.text-white.mb-2.h-20 .font-bold.whitespace-nowrap.mt-3.ml-2,
+  .p-3.bg-gray-800.rounded-xl.shadow.flex.justify-between.items-center.text-white.mb-2.h-20 .text-gray-400.text-2xl.truncate.flex-1.overflow-hidden.mt-3 {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    line-height: 1.5 !important;
+    display: flex;
+    align-items: center;
+  }
+}
+
+/* Fix for PersonalChatPage settings button */
+@media (max-width: 768px) {
+  .settings-button {
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    min-height: 40px !important;
+    padding: 8px !important;
+    margin-right: 8px !important;
+  }
+  
+  /* Adjust button layout in chat page */
+  .p-3.flex.bg-gray-900.items-center {
+    padding: 0.5rem !important;
+    gap: 0.5rem !important;
+  }
+  
+  .p-3.flex.bg-gray-900.items-center .flex-1.flex.justify-end.gap-2 {
+    gap: 0.5rem !important;
+  }
+  
+  .p-3.flex.bg-gray-900.items-center button {
+    font-size: 0.875rem !important;
+  }
+  
+  .p-3.flex.bg-gray-900.items-center button[style*="min-width"] {
+    min-width: 0 !important;
+    flex: 1 !important;
+  }
+}
+
+/* Fix for NotesPage to make notes stack vertically */
+.notes-container {
+  max-height: calc(100vh - 150px);
+  overflow-y: auto;
+  padding-right: 0.5rem;
+}
+
+.note-item {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.note-item h2 {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .notes-container {
+    max-height: calc(100vh - 180px);
+  }
+  
+  .note-item {
+    padding: 0.75rem !important;
+  }
+  
+  .note-item button {
+    padding: 0.5rem 1rem !important;
+    font-size: 0.875rem !important;
+  }
+}
+
+/* Settings modal mobile styles */
+@media (max-width: 768px) {
+  .bg-gray-800.rounded-lg {
+    max-height: calc(100vh - 2rem);
+    overflow-y: auto;
+  }
+  
+  .bg-gray-800.rounded-lg::-webkit-scrollbar {
+    width: 0;
+    background: transparent;
+  }
+  
+  .bg-gray-800.rounded-lg button {
+    width: 100%;
+    min-height: 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.08s ease-in-out;
+  }
+  
+  .bg-gray-800.rounded-lg .grid {
+    width: 80%;
+    max-width: 36rem;
+  }
+  
+  .bg-gray-800.rounded-lg h2,
+  .bg-gray-800.rounded-lg p {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
